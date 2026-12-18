@@ -6,10 +6,12 @@ public class FoodFactory : MonoBehaviour
 {
     // [SerializeField] private List<Food> foodPrefabs = new List<Food>();
 
-    [SerializeField] private Vector2Int gridSize;
-    [SerializeField] private GameObject planeToGrid;
+    //[SerializeField] private Vector2Int gridSize;
+    //[SerializeField] private GameObject planeToGrid;
 
     [SerializeField] private float spawnHeight = 5.0f;
+
+    [SerializeField] private GameObject spawnPos;
 
     private float timer;
     [SerializeField] private float duration = 3.0f;
@@ -17,7 +19,7 @@ public class FoodFactory : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SpawnRandomFood();
+        //SpawnRandomFood();
     }
 
     // Update is called once per frame
@@ -36,9 +38,7 @@ public class FoodFactory : MonoBehaviour
     {
         //Food randomType = foodPrefabs[Random.Range(0, foodPrefabs.Count)];
 
-        Vector3 randomPos = GetRandomGridPos();
-
-        PooManager.Instance.GetPoolObject(randomPos, transform.rotation);
+        PooManager.Instance.GetPoolObject(spawnPos.transform.position, transform.rotation);
 
         //Instantiate(randomType, randomPos, transform.rotation);
         
@@ -46,6 +46,7 @@ public class FoodFactory : MonoBehaviour
         //return duration;
     }
 
+    /*
     private Vector3 GetRandomGridPos()
     {
         // grid postitons x and z
@@ -61,4 +62,5 @@ public class FoodFactory : MonoBehaviour
     
         return new Vector3(xPos, planeToGrid.transform.position.y + spawnHeight, zPos);
     }
+    */
 }

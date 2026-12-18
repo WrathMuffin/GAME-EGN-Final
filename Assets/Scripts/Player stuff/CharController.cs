@@ -13,6 +13,8 @@ public class CharController : MonoBehaviour
     [SerializeField] protected float hp = 10f;
     [SerializeField] protected float rotateSpeed = 67.0f;
 
+    [SerializeField] private GameObject BulletSpawner;
+
     private float currentHp;
     private CharacterController charCon;
     private Vector3 playerVel;
@@ -48,6 +50,16 @@ public class CharController : MonoBehaviour
         {
             ScenesManager.Instance.ShowTimeElapsed();
         }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            BulletSpawner.SetActive(true);
+        }
+
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            BulletSpawner.SetActive(false);
+        }
     }
 
 
@@ -74,12 +86,12 @@ public class CharController : MonoBehaviour
             {
                 playerVel.y = 0.0f;
             }
-
+            /*
             if (Input.GetAxis("Jump") == 1.0f && isGrounded)
             {
                 playerVel.y += Mathf.Sqrt(jumpPow * -3.0f * gravity);
             }
-
+            */
             playerVel.y += gravity * Time.deltaTime;
 
             Vector3 move = new Vector3(x, 0, 0);

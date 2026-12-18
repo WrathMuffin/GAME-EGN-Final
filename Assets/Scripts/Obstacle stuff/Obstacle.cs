@@ -20,12 +20,12 @@ public class Obstacle : MonoBehaviour
     // Update is called once per frame
     protected virtual void Update()
     {
-        transform.Translate(new Vector3(0, 0, -speed * Time.deltaTime));
+        transform.Translate(new Vector3(0, moveDownUnit, -speed * Time.deltaTime));
         //Destroy(gameObject, 10f);
 
         if (isMoveDown)
         {
-            moveDownUnit = 5.0f;
+            moveDownUnit = -1.0f;
         }
 
         else
@@ -41,10 +41,10 @@ public class Obstacle : MonoBehaviour
 
     protected virtual void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Food"))
         {
             Destroy(gameObject);
-            Behaviour();
+            //Behaviour();
         }
 
         if (other.CompareTag("Wall"))
