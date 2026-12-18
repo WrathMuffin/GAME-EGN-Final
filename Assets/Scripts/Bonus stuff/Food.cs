@@ -27,7 +27,7 @@ public abstract class Food : MonoBehaviour, IBonusItems
             timer = 0f;
         }
 
-        transform.Translate(new Vector3(0, 0, moveSpeed * Time.deltaTime));
+        transform.Translate(new Vector3(0.0f, 0.0f, moveSpeed * Time.deltaTime));
         //Destroy(gameObject, despawnTime);
     }
 
@@ -40,8 +40,10 @@ public abstract class Food : MonoBehaviour, IBonusItems
         transform.DOScale(Vector3.zero, 0.25f).SetEase(Ease.InBack).OnComplete(() =>
         {
             // reutn object pool here
-            PooManager.Instance.DespawnObject(gameObject);
+
+            transform.Translate(new Vector3(0.0f, 0.0f,0.0f));
             GameManager.Instance.AddScore(GetBonusScore());
+            PooManager.Instance.DespawnObject(gameObject);
         });
     }
 
@@ -60,7 +62,6 @@ public abstract class Food : MonoBehaviour, IBonusItems
         if (other.CompareTag("Animals"))
         {
             Behavior();
-
             //Destroy(gameObject);
 
         }

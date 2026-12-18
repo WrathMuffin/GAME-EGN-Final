@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Time to camp!");
     }
-    */
+
     public void GameOver()
     {
         if (isGameWin || isGameOver)
@@ -79,4 +79,5 @@ public class GameManager : MonoBehaviour
     {
         return isGameOver;
     }
+    */
 }

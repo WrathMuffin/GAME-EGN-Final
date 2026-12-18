@@ -290,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 397b786051e36e14683ed7e82e5bd070, type: 2}
     - target: {fileID: 7372739215318642379, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
       propertyPath: m_Name
-      value: Deer mimic
+      value: Alien deer
       objectReference: {fileID: 0}
     - target: {fileID: 7372739215318642379, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
       propertyPath: m_IsActive
@@ -342,11 +342,11 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 397b786051e36e14683ed7e82e5bd070, type: 2}
     - target: {fileID: 9188476564516639963, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.00009575376
+      value: 0.00009611139
       objectReference: {fileID: 0}
     - target: {fileID: 9188476564516639963, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5000036
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9188476564516639963, guid: dd62e0a54829cb34399341724c6bc444, type: 3}
       propertyPath: m_LocalPosition.z
