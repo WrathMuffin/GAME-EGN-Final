@@ -41,7 +41,6 @@ public abstract class Food : MonoBehaviour, IBonusItems
         {
             // reutn object pool here
 
-            transform.Translate(new Vector3(0.0f, 0.0f,0.0f));
             GameManager.Instance.AddScore(GetBonusScore());
             PooManager.Instance.DespawnObject(gameObject);
         });

@@ -51,12 +51,12 @@ public class CharController : MonoBehaviour
             ScenesManager.Instance.ShowTimeElapsed();
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W))
         {
             BulletSpawner.SetActive(true);
         }
 
-        if (Input.GetKeyUp(KeyCode.Space))
+        if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.W))
         {
             BulletSpawner.SetActive(false);
         }
@@ -74,7 +74,7 @@ public class CharController : MonoBehaviour
     private void HandleMove()
     {
         float x = Input.GetAxis("Horizontal");
-        float y = Input.GetAxis("Vertical");
+        //float y = Input.GetAxis("Vertical");
         //float rotate = x * rotateSpeed * Time.deltaTime; // tank controol with a aadn d to look left n right
 
 
@@ -97,12 +97,12 @@ public class CharController : MonoBehaviour
             Vector3 move = new Vector3(x, 0, 0);
             //Vector3 move = transform.right * x + transform.forward * y; // tank controll TOO?
             //Vector3 move = transform.forward * y; /// also tnak control
-
+            /*
             if (move.magnitude >= .1f) // basicaly checsk if is moving or not (if move totals over 0.1f)
             {
                 Quaternion rotFinal = Quaternion.LookRotation(move);
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, rotFinal, rotateSpeed * Time.deltaTime);
-            }
+            }*/
 
             //gameObject.transform.Rotate(0.0f, rotate, 0.0f); // tank controol
 
