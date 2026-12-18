@@ -16,6 +16,7 @@ public class CharController : MonoBehaviour
     [SerializeField] private GameObject BulletSpawner;
 
     private float currentHp;
+    private bool isHPDirty = true;
     private CharacterController charCon;
     private Vector3 playerVel;
     private bool isGrounded;
@@ -27,7 +28,6 @@ public class CharController : MonoBehaviour
     void Start()
     {
         currentHp = hp;
-        GameEvents.updateHP(currentHp);
 
         charCon = GetComponent<CharacterController>();
         //rb = GetComponent<Rigidbody>();
@@ -59,6 +59,12 @@ public class CharController : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.Space) || Input.GetKeyUp(KeyCode.W))
         {
             BulletSpawner.SetActive(false);
+        }
+
+        if (isHPDirty)
+        {
+            GameEvents.updateHP(currentHp);
+            isHPDirty = false;
         }
     }
 
@@ -114,14 +120,14 @@ public class CharController : MonoBehaviour
 
     public void Hit()
     {
+        isHPDirty = true;
         currentHp -= 1.0f;
-        GameEvents.updateHP(currentHp);
+
         Debug.Log("Ouch! HP is now " + currentHp);
 
         if (currentHp <= 0.0f)
         {
             currentHp = 0.0f;
-            GameEvents.updateHP(currentHp);
             Debug.Log("You dead");
 
             Dead();

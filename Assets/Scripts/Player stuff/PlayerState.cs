@@ -73,7 +73,7 @@ public class PlayerStateMachine
         {
             Vector3 scale = player.transform.localScale;
 
-            player.transform.localScale = new Vector3(scale.x, scale.y * 0.1f, scale.z);
+            player.transform.localScale = new Vector3(scale.x, scale.y, scale.z * 0.1f);
 
             // be red for all materrials
 
@@ -83,7 +83,8 @@ public class PlayerStateMachine
             {
                 foreach (Material material in renderer.materials)
                 {
-                    //material.SetColor("_Color", Color.red);
+                    material.SetColor("_Color", Color.red);
+                    material.SetColor("_MainColor", Color.red);
                     material.SetColor("_BaseColor", Color.red);
                 }
             }
