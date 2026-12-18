@@ -24,7 +24,7 @@ Dirty flag is used for score (gamemanager) and HP calculation (charcontroller), 
 Pooling is used for player's bullet, it pre spawned a set of bullets and deactivates when it's either hit an alien, or reached it's despawn time. More will spawn if the bullet spawned more than the preset amount.
 
 # Plugin & DLL
-I used third party plugin from Unity Asset store
+I used third party plugin from Unity Asset store called DOTween. It allows nice animations which I used for the bullet, it shrinks in 0.25 seconds when hit the alien. This is for juicing up the game a bit
 
 # Credit
 Project re-uses in class activities + labs codes and assets, with major modifications to fit the current game chosen.
